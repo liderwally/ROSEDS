@@ -1,0 +1,54 @@
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (1, 39.236750, -6.759250, 39.236800, -6.759250, 39.236750, -6.759189, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (2, 39.236779, -6.759189, 39.236829, -6.759189, 39.236779, -6.759128, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (3, 39.236808, -6.759128, 39.236858, -6.759128, 39.236808, -6.759067, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (4, 39.236837, -6.759067, 39.236887, -6.759067, 39.236837, -6.759006, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (5, 39.236866, -6.759006, 39.236916, -6.759006, 39.236866, -6.758945, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (6, 39.236895, -6.758945, 39.236945, -6.758945, 39.236895, -6.758884, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (7, 39.236924, -6.758884, 39.236974, -6.758884, 39.236924, -6.758823, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (8, 39.236953, -6.758823, 39.237003, -6.758823, 39.236953, -6.758762, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (9, 39.236982, -6.758762, 39.237032, -6.758762, 39.236982, -6.758701, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (10, 39.237011, -6.758701, 39.237061, -6.758701, 39.237011, -6.758640, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (11, 39.237040, -6.758640, 39.237090, -6.758640, 39.237040, -6.758579, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (12, 39.237069, -6.758579, 39.237119, -6.758579, 39.237069, -6.758518, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (13, 39.237098, -6.758518, 39.237148, -6.758518, 39.237098, -6.758457, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (14, 39.237127, -6.758457, 39.237177, -6.758457, 39.237127, -6.758396, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (15, 39.237156, -6.758396, 39.237206, -6.758396, 39.237156, -6.758335, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (16, 39.237185, -6.758335, 39.237235, -6.758335, 39.237185, -6.758274, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (17, 39.237214, -6.758274, 39.237264, -6.758274, 39.237214, -6.758213, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (18, 39.237243, -6.758213, 39.237293, -6.758213, 39.237243, -6.758152, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (19, 39.237272, -6.758152, 39.237322, -6.758152, 39.237272, -6.758091, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (20, 39.237301, -6.758091, 39.237351, -6.758091, 39.237301, -6.758030, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (21, 39.237330, -6.758030, 39.237380, -6.758030, 39.237330, -6.757969, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (22, 39.237359, -6.757969, 39.237409, -6.757969, 39.237359, -6.757908, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (23, 39.237388, -6.757908, 39.237438, -6.757908, 39.237388, -6.757847, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (24, 39.237417, -6.757847, 39.237467, -6.757847, 39.237417, -6.757786, 0);
+INSERT INTO route_segments (id, ax, ay, bx, by, dx, dy, active) VALUES (25, 39.237446, -6.757786, 39.237496, -6.757786, 39.237446, -6.757725, 0);
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+-- Speed Limit Sign near Mwenge
+INSERT INTO road_signs (id, name, latitude, longitude, course_min, course_max, message, location, route_id)
+VALUES (1, 'Speed Limit 50', -6.759220, 39.236770, 50, 110, 'Speed limit is 50 km/h ahead', '/sd/signs/speed50.bin', 1);
+
+-- Pedestrian Crossing ahead
+INSERT INTO road_signs (id, name, latitude, longitude, course_min, course_max, message, location, route_id)
+VALUES (2, 'Pedestrian Crossing', -6.758945, 39.236880, 50, 110, 'Watch for pedestrians crossing', '/sd/signs/pedestrian.bin', 5);
+
+-- Zebra Crossing Warning
+INSERT INTO road_signs (id, name, latitude, longitude, course_min, course_max, message, location, route_id)
+VALUES (3, 'Zebra Crossing', -6.758520, 39.237090, 50, 110, 'Zebra crossing ahead', '/sd/signs/zebra.bin', 12);
+
+-- Road Narrowing Ahead
+INSERT INTO road_signs (id, name, latitude, longitude, course_min, course_max, message, location, route_id)
+VALUES (4, 'Road Narrows', -6.758200, 39.237260, 50, 110, 'Road narrows ahead', '/sd/signs/narrow.bin', 17);
+
+-- Makumbusho Intersection
+INSERT INTO road_signs (id, name, latitude, longitude, course_min, course_max, message, location, route_id)
+VALUES (5, 'Makumbusho Junction', -6.757760, 39.237480, 50, 110, 'Approaching Makumbusho intersection', '/sd/signs/junctionT.bin', 25);
+-- junction #t - T,Y,X;
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

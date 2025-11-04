@@ -1,0 +1,20 @@
+CREATE TABLE road_signs (
+    id INTEGER PRIMARY KEY,
+    route_id INTEGER,
+    latitude REAL,
+    longitude REAL,
+    course_min REAL,
+    course_max REAL,
+    message TEXT,
+    image_path TEXT
+);
+
+
+CREATE TABLE route_segments (
+    id INTEGER PRIMARY KEY,
+    route_id INTEGER,
+    segment_index INTEGER,
+    ax REAL, ay REAL,
+    bx REAL, by REAL,
+    dx REAL, dy REAL
+);

@@ -1,0 +1,109 @@
+// Includes
+#include <TinyGPS++.h>
+#include <SD.h>
+#include <SPI.h>
+#include <SQLite.h>
+#include <math.h>
+
+// Setup GPS and SQLite
+TinyGPSPlus ss;
+SQLiteDB db;
+
+// Structures
+struct Point {
+  double x; // longitude
+  double y; // latitude
+};
+
+struct Rectangle {
+  Point A, B, D;
+};
+
+// Constants
+const double DEG_TO_RAD = 0.017453292519943295;
+
+// Utility: Haversine distance (meters)
+double haversine(double lat1, double lon1, double lat2, double lon2) {
+  double dlat = (lat2 - lat1) * DEG_TO_RAD;
+  double dlon = (lon2 - lon1) * DEG_TO_RAD;
+  lat1 *= DEG_TO_RAD;
+  lat2 *= DEG_TO_RAD;
+  double a = sin(dlat/2)*sin(dlat/2) + cos(lat1)*cos(lat2)*sin(dlon/2)*sin(dlon/2);
+  double c = 2 * atan2(sqrt(a), sqrt(1-a));
+  return 6371000 * c; // Earth radius in meters
+}
+
+// Utility: Check if point is in rectangle
+bool is_point_in_rectangle(Point A, Point B, Point D, Point E) {
+  double ABx = B.x - A.x, ABy = B.y - A.y;
+  double ADx = D.x - A.x, ADy = D.y - A.y;
+  double AEx = E.x - A.x, AEy = E.y - A.y;
+
+  double dotAB = AEx * ABx + AEy * ABy;
+  double dotAD = AEx * ADx + AEy * ADy;
+  double lenAB2 = ABx * ABx + ABy * ABy;
+  double lenAD2 = ADx * ADx + ADy * ADy;
+
+  return (0 <= dotAB && dotAB <= lenAB2) && (0 <= dotAD && dotAD <= lenAD2);
+}
+
+// Utility: Get heading angle between two points (deg)
+double heading_deg(Point A, Point B) {
+  double dy = B.y - A.y;
+  double dx = B.x - A.x;
+  double angle = atan2(dy, dx) * 180.0 / PI;
+  return fmod((angle + 360.0), 360.0);
+}
+
+// Main function to determine sign relevance
+void checkSignsNearCar(double carLat, double carLon, double carCourse) {
+  Point car = {carLon, carLat};
+
+  // 1. Load all rectangles and find if car is in one
+  db.query("SELECT id, ax, ay, bx, by, dx, dy, route_id FROM route_segments", [](SQLiteQuery &q) {
+    do {
+      Rectangle r = {
+        {q.getDouble(1), q.getDouble(2)},
+        {q.getDouble(3), q.getDouble(4)},
+        {q.getDouble(5), q.getDouble(6)}
+      };
+      int route_id = q.getInt(7);
+
+      if (is_point_in_rectangle(r.A, r.B, r.D, car)) {
+        double heading = heading_deg(r.A, r.B);
+        if (fabs(heading - carCourse) <= 20) {
+          // 2. Car is in this route segment and going in correct direction
+
+          // 3. Fetch road signs from this route
+          String signQuery = "SELECT id, latitude, longitude, course_min, course_max, message FROM road_signs WHERE route_id=" + String(route_id);
+          db.query(signQuery.c_str(), [&](SQLiteQuery &sq) {
+            do {
+              double slat = sq.getDouble(1);
+              double slon = sq.getDouble(2);
+              double cmin = sq.getDouble(3);
+              double cmax = sq.getDouble(4);
+              const char* msg = sq.getString(5);
+
+              double dist = haversine(carLat, carLon, slat, slon);
+              if (dist < 100 && carCourse >= cmin && carCourse <= cmax) {
+                Serial.print("Relevant sign: "); Serial.println(msg);
+                Serial.print("Distance: "); Serial.println(dist);
+              }
+            } while (sq.next());
+            return true;
+          });
+        }
+      }
+    } while (q.next());
+    return true;
+  });
+}
+
+// Example call (in loop or after GPS update)
+void loop() {
+  if (ss.location.isUpdated() && ss.course.isUpdated()) {
+    checkSignsNearCar(ss.location.lat(), ss.location.lng(), ss.course.deg());
+  }
+} 
+
+// Add code for setup() to initialize GPS, SD, and SQLite

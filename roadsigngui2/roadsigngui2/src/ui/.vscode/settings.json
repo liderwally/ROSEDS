@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "screens.h": "c",
+        "string.h": "c"
+    }
+}

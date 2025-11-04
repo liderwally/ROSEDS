@@ -1,0 +1,246 @@
+ (routes 
+  (resolution mm 100000)
+  (parser
+  )
+  (parser
+  )
+  (structure_out
+   (layer TOP (type signal)
+   )
+   (layer I1 (type signal)
+   )
+   (layer I2 (type signal)
+   )
+   (layer I3 (type signal)
+   )
+   (layer I4 (type signal)
+   )
+   (layer I5 (type signal)
+   )
+   (layer I6 (type signal)
+   )
+   (layer I7 (type signal)
+   )
+   (layer I8 (type signal)
+   )
+   (layer I9 (type signal)
+   )
+   (layer I10 (type signal)
+   )
+   (layer I11 (type signal)
+   )
+   (layer I12 (type signal)
+   )
+   (layer I13 (type signal)
+   )
+   (layer I14 (type signal)
+   )
+   (layer BOT (type signal)
+   )
+  )
+  (library_out
+  (padstack $VIA_SIGNAL
+   (shape (circ TOP 127000 0 0))
+   (shape (circ I1 127000 0 0))
+   (shape (circ I2 127000 0 0))
+   (shape (circ I3 127000 0 0))
+   (shape (circ I4 127000 0 0))
+   (shape (circ I5 127000 0 0))
+   (shape (circ I6 127000 0 0))
+   (shape (circ I7 127000 0 0))
+   (shape (circ I8 127000 0 0))
+   (shape (circ I9 127000 0 0))
+   (shape (circ I10 127000 0 0))
+   (shape (circ I11 127000 0 0))
+   (shape (circ I12 127000 0 0))
+   (shape (circ I13 127000 0 0))
+   (shape (circ I14 127000 0 0))
+   (shape (circ BOT 127000 0 0))
+  )
+  (padstack $VIA_POWER
+   (shape (circ TOP 127000 0 0))
+   (shape (circ I1 127000 0 0))
+   (shape (circ I2 127000 0 0))
+   (shape (circ I3 127000 0 0))
+   (shape (circ I4 127000 0 0))
+   (shape (circ I5 127000 0 0))
+   (shape (circ I6 127000 0 0))
+   (shape (circ I7 127000 0 0))
+   (shape (circ I8 127000 0 0))
+   (shape (circ I9 127000 0 0))
+   (shape (circ I10 127000 0 0))
+   (shape (circ I11 127000 0 0))
+   (shape (circ I12 127000 0 0))
+   (shape (circ I13 127000 0 0))
+   (shape (circ I14 127000 0 0))
+   (shape (circ BOT 127000 0 0))
+  )
+  )
+  (network_out
+   (Net #00051 
+   (rule
+   )
+   (wire (path BOT 127000  -6398000 -8528430 -6398000 -5306000 -6810000 -5306000)
+    (connect (terminal pin BUZ1-1) (terminal pin Q1-1))
+   )
+   )
+   (Net #00056 
+   (rule
+   )
+   (wire (path BOT 127000  -3860000 -8286570 -1698430 -8286570 -1698430 -6436000)
+    (connect (terminal pin U2-2) (terminal pin R2-1))
+   )
+   )
+   (Net 3V3 
+   (rule
+   )
+   (wire (path TOP 127000  -5890000 -8528430 -5207000 -8528430 -5207000 -7618702
+     -2222500 -7618702 -2222500 -5420000 -1698430 -5420000)
+    (connect (terminal pin BUZ1-0) (terminal pin R2-0))
+   )
+   (wire (path BOT 127000  -2450000 -1460000 -1698430 -1460000 -1698430 -5420000)
+    (connect (terminal pin U1-0) (terminal pin R2-0))
+   )
+   )
+   (Net BTN 
+   (rule
+   )
+   )
+   (Net BUZZER_PIN 
+   (rule
+   )
+   (wire (path BOT 127000  -4736000 -1460000 -4736000 -1016000 -7239000 -1016000
+     -7239000 -5560000 -6810000 -5560000)
+    (connect (terminal pin U1-9) (terminal pin Q1-0))
+   )
+   (wire (path BOT 127000  -6810000 -5560000 -6810000 -5969000 -6850000 -5969000
+     -6850000 -6180000)
+    (connect (terminal pin Q1-0) (terminal pin R1-0))
+   )
+   )
+   (Net GND 
+   (rule
+   )
+   (wire (path BOT 127000  -5752000 -1460000 -5752000 -1905000 -3946000 -1905000
+     -3946000 -3960000)
+    (connect (terminal pin U1-13) (terminal pin U1-25))
+   )
+   (wire (path TOP 127000  -3946000 -3960000 -3946000 -5524500 -6604000 -5524500)
+    (connect (terminal pin U1-25) (terminal via))
+   )
+   (wire (path BOT 127000  -5496000 -6830000 -5496000 -8736570 -4510000 -8736570)
+    (connect (terminal pin J1-1) (terminal pin U2-1))
+   )
+   (wire (path TOP 127000  -6850000 -7196000 -5496000 -7196000 -5496000 -6830000)
+    (connect (terminal pin R1-1) (terminal pin J1-1))
+   )
+   (wire (path TOP 127000  -6604000 -5524500 -6604000 -5052000 -6810000 -5052000)
+    (connect (terminal via) (terminal pin Q1-2))
+   )
+   (wire (path BOT 127000  -6850000 -7196000 -6850000 -6604000 -6604000 -6604000
+     -6604000 -5524500)
+    (connect (terminal pin R1-1) (terminal via))
+   )
+   (wire (path TOP 127000  -2422000 -3960000 -2422000 -3492500 -3946000 -3492500
+     -3946000 -3960000)
+    (connect (terminal pin U1-19) (terminal pin U1-25))
+   )
+   (wire (path TOP 127000  -3860000 -8736570 -3860000 -8736569 -4254500 -8736569
+     -4254500 -8736570 -4510000 -8736570)
+    (connect (terminal pin U2-0) (terminal pin U2-1))
+   )
+   (via $VIA_POWER -6604000 -5524500)
+   )
+   (Net TFT_BL 
+   (rule
+   )
+   (wire (path TOP 127000  -4482000 -1460000 -4482000 -2427562 -7175500 -2427562
+     -7175500 -6540500 -3970000 -6540500 -3970000 -6830000)
+    (connect (terminal pin U1-8) (terminal pin J2-1))
+   )
+   )
+   (Net TFT_CS 
+   (rule
+   )
+   (wire (path BOT 127000  -5242000 -6830000 -5242000 -5646671 -6232000 -5646671
+     -6232000 -3960000)
+    (connect (terminal pin J1-2) (terminal pin U1-34))
+   )
+   )
+   (Net TFT_RS 
+   (rule
+   )
+   (wire (path BOT 127000  -4734000 -6830000 -4734000 -4889500 -5978000 -4889500
+     -5978000 -3960000)
+    (connect (terminal pin J1-4) (terminal pin U1-33))
+   )
+   )
+   (Net TFT_RST 
+   (rule
+   )
+   (wire (path BOT 127000  -5016500 -4699000 -5470000 -4699000 -5470000 -3960000)
+    (connect (terminal via) (terminal pin U1-31))
+   )
+   (wire (path TOP 127000  -5016500 -5080000 -5016500 -4699000)
+    (connect (terminal via) (terminal via))
+   )
+   (wire (path BOT 127000  -4988000 -6830000 -4988000 -5080000 -5016500 -5080000)
+    (connect (terminal pin J1-3) (terminal via))
+   )
+   (via $VIA_SIGNAL -5016500 -4699000)
+   (via $VIA_SIGNAL -5016500 -5080000)
+   )
+   (Net TFT_SDI 
+   (rule
+   )
+   (wire (path BOT 127000  -4480000 -6830000 -4480000 -7302500 -2222500 -7302500
+     -2222500 -5842000 -2676000 -5842000 -2676000 -3960000)
+    (connect (terminal pin J1-5) (terminal pin U1-20))
+   )
+   )
+   (Net TFT_SDO 
+   (rule
+   )
+   (wire (path BOT 127000  -3716000 -6830000 -3716000 -4635500 -4200000 -4635500
+     -4200000 -3960000)
+    (connect (terminal pin J2-2) (terminal pin U1-26))
+   )
+   )
+   (Net TP_CLK 
+   (rule
+   )
+   (wire (path BOT 127000  -4224000 -6830000 -4224000 -4826000 -4454000 -4826000
+     -4454000 -3960000)
+    (connect (terminal pin J2-0) (terminal pin U1-27))
+   )
+   (wire (path TOP 127000  -3462000 -6830000 -3462000 -7112000 -4224000 -7112000
+     -4224000 -6830000)
+    (connect (terminal pin J2-3) (terminal pin J2-0))
+   )
+   )
+   (Net TP_CS 
+   (rule
+   )
+   (wire (path TOP 127000  -3208000 -6830000 -3208000 -4381500 -2222500 -4381500
+     -2222500 -1016000 -6006000 -1016000 -6006000 -1460000)
+    (connect (terminal pin J2-4) (terminal pin U1-14))
+   )
+   )
+   (Net TP_DIN 
+   (rule
+   )
+   )
+   (Net TP_IRQ 
+   (rule
+   )
+   )
+   (Net TP_OUT 
+   (rule
+   )
+   )
+   (Net VCC/VDD 
+   (rule
+   )
+   )
+  )
+ )
